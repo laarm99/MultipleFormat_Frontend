@@ -1,10 +1,11 @@
 import axios from 'axios'
 import { formatErrorsToFormFields } from '../utils/response-utils';
+import { appBase } from '../appBase.js';
 
 //const virtualDir=process.env.REACT_APP_VIRTUAL_DIR;
 //Falta crear los archivos de entorno .env.
 const apiClient = axios.create({
-    baseURL: import.meta.env.VITE_BACKEND_API_URL,
+    baseURL: import.meta.env.PROD ? `${appBase}/api` : import.meta.env.VITE_BACKEND_API_URL,
 
     // Permite al navegador utilizar las credenciales
     // correspondientes al flujo de Windows Authentication.

@@ -15,12 +15,13 @@ import UsersPage from './pages/usersPage/index.jsx'
 import { App } from 'antd'
 import AppErrorBoundary from "./common/components/ErrorBoundary/AppErrorBoundary";
 import "./i18n.js"
+import { appBase } from './appBase.js'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App>
       <AppErrorBoundary>
-        <BrowserRouter basename={import.meta.env.BASE_URL}>
+        <BrowserRouter basename={appBase}>
           <AuthProvider>
             <Routes>
               {/* Ruta de Login */}
